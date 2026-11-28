@@ -1,39 +1,47 @@
-# 🚀 Nombre de tu Proyecto
+# 🛸 Rick & Morty Explorer
 
-Una pequeña descripción de lo que hace este nuevo sitio web.
+Aplicación web interactiva para explorar personajes del universo de **Rick and Morty**, construida con **JavaScript moderno (ES6+)**, **HTML5 semántico** y **Sass (arquitectura 7-1)**, con despliegue continuo en GitHub Pages.
 
-🔗 **[Ver el sitio web en vivo aquí](https://github.io)**
-
----
-
-### 🚨 PASOS OBLIGATORIOS AL INICIAR (¡Lee esto primero!)
-
-Cada vez que dupliques esta plantilla para un nuevo proyecto, debes hacer estos 3 ajustes rápidos:
-
-1. **Configurar Vite**: Abre `vite.config.js` y cambia el valor de `base` por el nombre exacto de tu nuevo repositorio en GitHub:
-   ```javascript
-   base: '/nombre-de-tu-nuevo-repo/'
-   ```
-2. **Iniciar Git**: Abre la terminal en esta carpeta y ejecuta:
-   ```bash
-   git init
-   git remote add origin https://github.com
-   ```
-3. **Activar GitHub Actions**: Tras subir tu primer commit a GitHub, ve a la pestaña **Settings ➔ Pages** en la web de tu repositorio y en *Source* selecciona **GitHub Actions**.
+🌐 **[Ver Demo en Vivo (GitHub Pages)](https://jesusvillarroel.github.io/rick-and-morty-explorer/)**
 
 ---
 
-## 📂 Estructura de Estilos (Sass Modular)
-Este proyecto utiliza una arquitectura modular limpia para organizar los estilos en `src/sass/`:
-* `abstracts/`: Variables y mixins.
-* `base/`: Reset y tipografía global.
-* `layout/`: Estructura general de las páginas (header, hero, footer).
-* `components/`: Elementos reutilizables (buttons, cards).
+## ✨ Funcionalidades Principales
 
-*Nota: Todos los módulos se importan en `src/sass/main.scss`, el cual está conectado en el archivo `main.js`.*
+* **Exploración Paginada:** Navegación fluida a través de los 826 personajes de la API oficial de Rick and Morty.
+* **Búsqueda y Filtrado Combinado:** Buscador en tiempo real optimizado con **debounce (`350ms`)** junto con filtro por estado (*Vivo*, *Muerto*, *Desconocido*).
+* **Detalle de Personaje:** Modal nativo `<dialog>` con información ampliada (origen, ubicación actual, género y total de episodios).
+* **Gestión de Favoritos:** Posibilidad de guardar personajes favoritos con persistencia en **`localStorage`** y vista dedicada para filtrarlos.
+* **Feedback y Manejo de Errores:** Indicadores visuales de carga, estados vacíos y captura de errores de red.
+* **Diseño Responsivo:** Cuadrícula adaptativa (*CSS Grid*) para móvil, tableta y escritorio.
 
-## 🛠️ Comandos Útiles
+---
 
-* `npm install` - Instala las dependencias la primera vez.
-* `npm run dev` - Arranca el servidor de desarrollo local.
-* `npm run build` - Compila el proyecto localmente (opcional, ya que GitHub Actions lo hace solo al hacer push).
+## 🏗️ Arquitectura y Tecnologías
+
+* **Bundler:** Vite
+* **Estilos:** Sass con arquitectura modular **7-1** (`abstracts/`, `base/`, `layout/`, `components/`, `pages/`) utilizando `@use`.
+* **JavaScript Modular:** Separación limpia de responsabilidades:
+  * `js/api.js`: Consumo de la API REST con `fetch`, `async/await` y `URLSearchParams`.
+  * `js/storage.js`: Persistencia de IDs favoritos en `localStorage`.
+  * `js/ui.js`: Manipulación del DOM, renderizado de tarjetas y control del modal `<dialog>`.
+  * `js/main.js`: Gestión centralizada del estado, *debounce* y delegación de eventos.
+* **CI/CD:** Despliegue automatizado con **GitHub Actions** hacia **GitHub Pages**.
+
+---
+
+## 💻 Instalación y Uso Local
+
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/jesusvillarroel/rick-and-morty-explorer.git
+
+# 2. Entrar al directorio del proyecto
+cd rick-and-morty-explorer
+
+# 3. Instalar dependencias
+npm install
+
+# 4. Iniciar servidor de desarrollo
+npm run dev
+```

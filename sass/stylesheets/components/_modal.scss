@@ -40,7 +40,8 @@
       align-items: center;
       text-align: center;
       gap: 1rem;
-
+      overflow-y: auto;
+      max-height: 85vh;
       img {
         width: 160px;
         height: 160px;
