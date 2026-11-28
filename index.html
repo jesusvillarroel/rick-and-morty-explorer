@@ -4,9 +4,52 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rick And Morty</title>
+    <title>Rick & Morty Explorer</title>
   </head>
   <body>
+    <header>
+      <h1>Rick & Morty Explorer</h1>
+      <button type="button" id="btn-ver-favoritos">
+        ❤️ Favoritos (<span id="contador-fav">0</span>)
+      </button>
+    </header>
+
+    <main id="app-explorer">
+      <section class="controles" aria-label="Filtros de búsqueda">
+        <div class="campo-busqueda">
+          <label for="buscador-nombre">Buscar Personaje</label>
+          <input type="search" id="buscador-nombre" name="buscador-nombre" placeholder="Ej. Rick, Morty, Summer..." />
+        </div>
+
+        <div class="campo-filtro">
+          <label for="filtro-estado">Estado</label>
+          <select id="filtro-estado">
+            <option value="">Todos</option>
+            <option value="alive">Vivo</option>
+            <option value="dead">Muerto</option>
+            <option value="unknown">Desconocido</option>
+          </select>
+        </div>
+      </section>
+
+      <p id="estado-mensaje" class="estado-mensaje" aria-live="polite"></p>
+
+      <section id="grid-personajes" class="grid-personajes" aria-label="Listado de personajes"></section>
+
+      <nav class="paginacion" aria-label="Paginación de resultados">
+        <button type="button" id="btn-prev" disabled>⬅️ Anterior</button>
+        <span id="info-pagina">Página 1</span>
+        <button type="button" id="btn-next">Siguiente ➡️</button>
+      </nav>
+    </main>
+
+    <dialog id="modal-detalle">
+      <div class="modal-contenido">
+        <button type="button" id="btn-cerrar-modal" aria-label="Cerrar detalle">✖️</button>
+        <div id="contenido-modal"></div>
+      </div>
+    </dialog>
+
     <script type="module" src="/js/main.js"></script>
   </body>
 </html>
