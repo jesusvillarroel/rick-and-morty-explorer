@@ -1,9 +1,12 @@
-@use '../abstracts';
+@use '../abstracts' as vp;
 
 /**
  * Basic typography style for copy text
  */
 body {
-  color:black;
-  
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: vp.$color-bg-primary;
+  color: vp.$color-text-primary;
+  line-height: 1.5;
 }

@@ -2,34 +2,23 @@
 // This file contains all application-wide Sass variables.
 // -----------------------------------------------------------------------------
 
-/// Regular font family
-/// @type List
+// Colores base (Tema oscuro estilo Rick & Morty)
+$color-bg-primary: #0f172a;
+$color-bg-surface: #1e293b;
+$color-bg-hover: #334155;
 
+// Acentos y texto
+$color-accent: #38bdf8;
+$color-portal: #22c55e;
+$color-danger: #ef4444;
+$color-text-primary: #f8fafc;
+$color-text-secondary: #cbd5e1;
+$color-text-muted: #94a3b8;
+$color-border: #334155;
 
-/// Copy text color
-/// @type Color
+// Medidas
+$max-width-container: 1200px;
+$radius-sm: 6px;
+$radius-md: 8px;
+$radius-lg: 12px;
 
-
-/// Main brand color
-/// @type Color
-
-
-/// Container's maximum width
-/// @type Length
-$max-width: 1300px !default;
-/// Breakpoints map
-/// @prop {String} keys - Keys are identifiers mapped to a given length
-/// @prop {Map} values - Values are actual breakpoints expressed in pixels
-$breakpoints: (
-  'small': 375px,
-  'medium': 768px,
-  'large': 1024px,
-  'extra-large': 1440px,
-) !default;
-
-
-/// Relative or absolute URL where all assets are served from
-/// @type String
-/// @example scss - When using a CDN
-///   $base-url: 'https://cdn.example.com/assets/';
-$base-url: '/assets/' !default;

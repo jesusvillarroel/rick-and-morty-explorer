@@ -1,0 +1,62 @@
+@use '../abstracts/variables' as *;
+
+#modal-detalle {
+  background-color: $color-bg-surface;
+  color: $color-text-primary;
+  border: 1px solid $color-accent;
+  border-radius: $radius-lg;
+  padding: 0;
+  max-width: 480px;
+  width: 90%;
+
+  &::backdrop {
+    background-color: rgba($color-bg-primary, 0.8);
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-contenido {
+    position: relative;
+    padding: 1.75rem 1.5rem;
+
+    #btn-cerrar-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: $color-bg-primary;
+      border: 1px solid $color-border;
+      color: $color-text-primary;
+      border-radius: $radius-sm;
+      padding: 0.35rem 0.65rem;
+      cursor: pointer;
+
+      &:hover {
+        border-color: $color-accent;
+      }
+    }
+
+    #contenido-modal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+
+      img {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        border: 3px solid $color-accent;
+      }
+
+      h2 {
+        margin: 0 0 0.5rem;
+        color: $color-accent;
+      }
+
+      p {
+        margin: 0.35rem 0;
+        color: $color-text-secondary;
+      }
+    }
+  }
+}

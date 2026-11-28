@@ -1,3 +1,75 @@
 // -----------------------------------------------------------------------------
 // This file contains styles that are specific to the home page.
 // -----------------------------------------------------------------------------
+@use '../abstracts' as vp;
+
+
+#app-explorer {
+  @include vp.container;
+
+  .controles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    .campo-busqueda {
+      flex: 2;
+      min-width: 240px;
+    }
+
+    .campo-filtro {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: vp.$color-text-muted;
+      margin-bottom: 0.4rem;
+    }
+
+    input,
+    select {
+      @include vp.input-base;
+    }
+  }
+
+  .estado-mensaje {
+    text-align: center;
+    font-size: 1.1rem;
+    color: vp.$color-text-muted;
+    margin: 1rem 0;
+
+    &.error {
+      color: vp.$color-danger;
+      font-weight: 600;
+    }
+  }
+
+  .grid-personajes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+
+    button {
+      @include vp.btn-base;
+      color: vp.$color-bg-primary;
+      background-color: vp.$color-accent;
+      border: none;
+
+      &:hover:not(:disabled) {
+        opacity: 0.9;
+      }
+    }
+  }
+}
